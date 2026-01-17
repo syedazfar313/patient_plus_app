@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import '../utils/colors.dart';
 import '../widgets/bottom_nav_bar.dart';
+import 'home_screen.dart';
+import 'health_monitor_screen.dart';
+import 'add_appointment_screen.dart';
+import 'records_screen.dart';
 
 class ChatScreen extends StatefulWidget {
   const ChatScreen({Key? key}) : super(key: key);
@@ -13,13 +17,36 @@ class _ChatScreenState extends State<ChatScreen> {
   int _currentIndex = 1;
 
   void _onNavItemTapped(int index) {
+    if (index == _currentIndex) return;
+
     setState(() {
       _currentIndex = index;
     });
 
-    if (index == 0) {
-      Navigator.pop(context);
+    Widget screen;
+    switch (index) {
+      case 0:
+        screen = const HomeScreen();
+        break;
+      case 1:
+        return; // Already on chat
+      case 2:
+        screen = const HealthMonitorScreen();
+        break;
+      case 3:
+        screen = const AddAppointmentScreen();
+        break;
+      case 4:
+        screen = const RecordsScreen();
+        break;
+      default:
+        return;
     }
+
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (context) => screen),
+    );
   }
 
   @override

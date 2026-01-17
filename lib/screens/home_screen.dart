@@ -4,6 +4,9 @@ import '../widgets/menu_card.dart';
 import '../widgets/bottom_nav_bar.dart';
 import 'chat_screen.dart';
 import 'profile_screen.dart';
+import 'health_monitor_screen.dart';
+import 'add_appointment_screen.dart';
+import 'records_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({Key? key}) : super(key: key);
@@ -20,12 +23,30 @@ class _HomeScreenState extends State<HomeScreen> {
       _currentIndex = index;
     });
 
-    if (index == 1) {
-      Navigator.push(
-        context,
-        MaterialPageRoute(builder: (context) => const ChatScreen()),
-      );
+    Widget screen;
+    switch (index) {
+      case 0:
+        return; // Already on home
+      case 1:
+        screen = const ChatScreen();
+        break;
+      case 2:
+        screen = const HealthMonitorScreen();
+        break;
+      case 3:
+        screen = const AddAppointmentScreen();
+        break;
+      case 4:
+        screen = const RecordsScreen();
+        break;
+      default:
+        return;
     }
+
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (context) => screen),
+    );
   }
 
   @override
