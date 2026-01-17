@@ -1,24 +1,24 @@
 name: patient_plus_app
-description: A medical app for patient healthcare management.
+description: A comprehensive medical application for patients
+
 publish_to: 'none'
+
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.10.0
+  sdk: '>=2.19.0 <3.0.0'
 
 dependencies:
   flutter:
     sdk: flutter
-  cupertino_icons: ^1.0.8
+
+  cupertino_icons: ^1.0.2
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^5.0.0
+
+  flutter_lints: ^2.0.0
 
 flutter:
   uses-material-design: true
-
-  # Agar aapke paas images hain to uncomment karein:
-  # assets:
-  #   - assets/images/

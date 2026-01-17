@@ -7,6 +7,10 @@ import 'profile_screen.dart';
 import 'health_monitor_screen.dart';
 import 'add_appointment_screen.dart';
 import 'records_screen.dart';
+import 'find_location_screen.dart';
+import 'choose_doctor_screen.dart';
+import 'er_waiting_screen.dart';
+import 'urgent_care_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({Key? key}) : super(key: key);
@@ -19,6 +23,8 @@ class _HomeScreenState extends State<HomeScreen> {
   int _currentIndex = 0;
 
   void _onNavItemTapped(int index) {
+    if (index == _currentIndex) return;
+
     setState(() {
       _currentIndex = index;
     });
@@ -110,28 +116,63 @@ class _HomeScreenState extends State<HomeScreen> {
                         MenuCard(
                           icon: Icons.location_on,
                           title: 'Find a location',
-                          onTap: () {},
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const FindLocationScreen(),
+                              ),
+                            );
+                          },
                         ),
                         MenuCard(
                           icon: Icons.medical_services_outlined,
                           title: 'Choose a doctor',
-                          onTap: () {},
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const ChooseDoctorScreen(),
+                              ),
+                            );
+                          },
                         ),
                         MenuCard(
                           icon: Icons.add_circle_outline,
                           title: 'Make an appointment',
-                          onTap: () {},
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const AddAppointmentScreen(),
+                              ),
+                            );
+                          },
                         ),
                         MenuCard(
                           icon: Icons.calendar_today,
                           title: 'ER waiting period',
-                          onTap: () {},
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const ERWaitingScreen(),
+                              ),
+                            );
+                          },
                         ),
                         MenuCard(
                           icon: Icons.local_hospital,
                           title: 'Find an urgent care location',
                           backgroundColor: AppColors.buttonRed,
-                          onTap: () {},
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const UrgentCareScreen(),
+                              ),
+                            );
+                          },
                         ),
                       ],
                     ),

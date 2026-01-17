@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../utils/colors.dart';
 import '../widgets/custom_button.dart';
 import '../widgets/custom_text_field.dart';
-import 'login_screen.dart';
+//import 'login_screen.dart';
 import 'home_screen.dart';
 
 class SignupScreen extends StatelessWidget {
